@@ -1,7 +1,8 @@
 from pathlib import Path
 
-import jinja2
 import typer
+
+from dragen_utils.core.templates import render_template
 
 cli = typer.Typer()
 
@@ -16,16 +17,12 @@ def render_igv_session(sample_id: str, bam: Path, tn_bw: Path, filtered_baf_bw: 
         filtered_baf_bw: Sample hard filtered baf file. Sample_1_flowcell.hard_filtered.baf.bw
 
     """
-    jinja_env = jinja2.Environment(
-        loader=jinja2.PackageLoader("dragen_utils", "templates"),
-    )
+
     xml_template_name = "IGV_srWGS_SampleQC_session.xml"
-    template = jinja_env.get_template(xml_template_name)
     # Only use filename. Nextflow handles file publishing.
-    template_data = {"bam": bam.name, "tn_bw": tn_bw.name, "filtered_baf_bw": filtered_baf_bw.name}
-    rendered_template = template.render(template_data=template_data)
+    rendered_xml = render_template(xml_template_name, bam=bam.name, tn_bw=tn_bw.name, filtered_baf_bw=filtered_baf_bw.name)
     xml_path_out = Path(f"{sample_id}_{xml_template_name}")
-    xml_path_out.open("w", encoding="utf-8").write(rendered_template)
+    xml_path_out.open("w", encoding="utf-8").write(rendered_xml)
 
 
 @cli.command("igv_session")

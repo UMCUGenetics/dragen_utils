@@ -12,7 +12,8 @@ runner = CliRunner()
 
 
 def test_render_igv_session(tmp_path: Path, monkeypatch):
-    """Test if output file is rendered correctly with filenames in content."""
+    """This test is used to check if the content does not contain any placeholders from Jinja2,
+    to the detect if the correct variable names were used in the template and function."""
     monkeypatch.chdir(tmp_path)
     sample_id = "HG002"
     # Function requires path objects, they do not need to exist.
@@ -29,7 +30,7 @@ def test_render_igv_session(tmp_path: Path, monkeypatch):
     assert '<Resource path="HG002.bam" type="bam"/>' in content
     assert '<Resource path="HG002.tn.bw" type="bw"/>' in content
     assert '<Resource path="HG002.hard-filtered.baf.bw" type="bw"/>' in content
-    assert "{{" not in content
+    assert "path=" not in content
 
 
 @pytest.mark.parametrize(

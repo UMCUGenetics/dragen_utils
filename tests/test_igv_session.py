@@ -30,7 +30,7 @@ def test_render_igv_session(tmp_path: Path, monkeypatch):
     assert '<Resource path="HG002.bam" type="bam"/>' in content
     assert '<Resource path="HG002.tn.bw" type="bw"/>' in content
     assert '<Resource path="HG002.hard-filtered.baf.bw" type="bw"/>' in content
-    assert "path=" not in content
+    assert 'path=""' not in content
 
 
 @pytest.mark.parametrize(
